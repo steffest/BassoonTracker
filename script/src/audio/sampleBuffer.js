@@ -1,9 +1,9 @@
-// Cache PCM only. Sources, envelopes and other per-note nodes remain independent.
-// Weak context keys let completed offline renders and their buffers be collected.
+// Attempt to some performance optimization.
+// PCM data cache.
+
 const sampleBuffers = new WeakMap();
 
-// Call after modifying sample.data in place, before notifying UI/preview listeners.
-// Replacing the data array or changing its length is also detected on cache lookup.
+
 export function markSampleDataChanged(sample) {
     sample.dataRevision = (sample.dataRevision || 0) + 1;
     sampleBuffers.delete(sample);
